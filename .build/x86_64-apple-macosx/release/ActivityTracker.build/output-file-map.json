@@ -1,0 +1,12 @@
+{
+  "": {
+    "dependencies": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.d",
+    "object": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.o",
+    "swift-dependencies": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/master.swiftdeps"
+  },
+  "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift": {
+    "object": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.swift.o",
+    "swiftmodule": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker~partial.swiftmodule",
+    "swift-dependencies": "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.swiftdeps"
+  }
+}

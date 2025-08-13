@@ -1,0 +1,206 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.ActivityTracker-x86_64-apple-macosx15.0-release.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/sources",
+      "importPath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ActivityTracker",
+      "moduleOutputPath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/Modules/ActivityTracker.swiftmodule",
+      "objects" : [
+        "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-O",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ActivityTracker_main",
+        "-parse-as-library",
+        "-color-diagnostics",
+        "-swift-version",
+        "5",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "activity_tracker"
+      ],
+      "outputFileMapPath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/Modules/ActivityTracker.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift"
+      ],
+      "tempsPath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "ActivityTracker" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "ActivityTracker",
+      "-package-name",
+      "activity_tracker",
+      "-whole-module-optimization",
+      "-num-threads",
+      "8",
+      "-c",
+      "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift",
+      "-I",
+      "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-O",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ActivityTracker_main",
+      "-parse-as-library",
+      "-color-diagnostics",
+      "-swift-version",
+      "5",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "activity_tracker",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "ActivityTracker" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/sources"
+    },
+    "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.build/ActivityTracker.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/ActivityTracker.product/Objects.LinkFileList"
+    },
+    "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/vovkes/activity-tracker/.build/x86_64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

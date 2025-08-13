@@ -1,0 +1,6 @@
+version: "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+options: "75340f29a0d2b3697cbc0832f7340fe426604c54fc800fe5a4cb78c331566150"
+build_start_time: [1755090272, 916659000]
+build_end_time: [1755090276, 116170000]
+inputs:
+  "/Users/vovkes/activity-tracker/ActivityTracker/ActivityTracker.swift": [1755090254, 489123229]

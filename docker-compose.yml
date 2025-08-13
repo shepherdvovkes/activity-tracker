@@ -1,0 +1,163 @@
+version: '3.8'
+
+services:
+  # Local PostgreSQL database for activity tracking
+  local-db:
+    image: postgres:15-alpine
+    container_name: ${LOCAL_DB_CONTAINER:-activity_tracker_local_db}
+    restart: unless-stopped
+    
+    # Environment variables loaded from .env file
+    env_file:
+      - .env
+    
+    environment:
+      # PostgreSQL configuration
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      
+      # Logical replication settings
+      POSTGRES_INITDB_ARGS: ""
+      
+    # Volume mapping to large external disk
+    volumes:
+      # Map the large external disk to PostgreSQL data directory
+      - "/Volumes/DATA GOD/activity_tracker/postgresql/data:/var/lib/postgresql/data"
+      
+      # PostgreSQL configuration files
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./config/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      
+      # Initialization scripts
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./scripts/setup-replication.sql:/docker-entrypoint-initdb.d/02-replication.sql:ro
+      
+    # Network configuration
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    
+    # Security settings
+    security_opt:
+      - no-new-privileges:true
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Central server PostgreSQL database (for deployment on Hetzner)
+  central-db:
+    image: postgres:15-alpine
+    container_name: ${CENTRAL_DB_CONTAINER:-activity_tracker_central_db}
+    restart: unless-stopped
+    
+    # Environment variables loaded from .env file
+    env_file:
+      - .env
+    
+    environment:
+      # PostgreSQL configuration
+      POSTGRES_USER: ${CENTRAL_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${CENTRAL_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${CENTRAL_POSTGRES_DB}
+      
+      # Logical replication settings
+      POSTGRES_INITDB_ARGS: ""
+      
+    # Volume mapping to LUKS encrypted volume (on server)
+    volumes:
+      # Map the mounted LUKS volume to PostgreSQL data directory
+      - /mnt/encrypted_activity_data:/var/lib/postgresql/data
+      
+      # PostgreSQL configuration files
+      - ./config/postgresql-central.conf:/etc/postgresql/postgresql.conf:ro
+      - ./config/pg_hba-central.conf:/etc/postgresql/pg_hba.conf:ro
+      
+      # Initialization scripts
+      - ./scripts/init-central-db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./scripts/setup-subscriptions.sql:/docker-entrypoint-initdb.d/02-subscriptions.sql:ro
+      
+    # Network configuration (only accessible via VPN)
+    ports:
+      - "127.0.0.1:${CENTRAL_POSTGRES_PORT:-5433}:5432"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CENTRAL_POSTGRES_USER} -d ${CENTRAL_POSTGRES_DB}"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    
+    # Security settings
+    security_opt:
+      - no-new-privileges:true
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Only start on central server
+    profiles:
+      - central-server
+
+# Networks
+networks:
+  default:
+    name: activity_tracker_network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+
+# Volumes (for data persistence)
+volumes:
+  # Local encrypted volume (mounted from .dmg file)
+  local_encrypted_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /Volumes/activity_data
+  
+  # Central encrypted volume (mounted from LUKS)
+  central_encrypted_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /mnt/encrypted_activity_data
